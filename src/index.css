@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #1B3A2D;
+  --color-moss: #2D5E42;
+  --color-sage: #7FA98A;
+  --color-mist: #C8DDD0;
+  --color-cream: #F5F0E8;
+  --color-paper: #FDFAF5;
+  --color-bark: #5C3D2E;
+  --color-sun: #E8C547;
+  --color-ember: #D4603A;
+  --color-sky: #5B8FA8;
+
+  --font-display: Fraunces, serif;
+  --font-sans: "DM Sans", sans-serif;
+
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --radius-pill: 20px;
+  --radius-chip: 9999px;
+
+  --shadow-default-shadow: 0 2px 12px rgba(27,58,45,0.08);
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-forest font-sans antialiased selection:bg-sage/30;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-forest tracking-tight;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
+
+/* Custom shimmer animations for AI coach banner and skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(45,94,66,0.1) 25%, rgba(127,169,138,0.2) 50%, rgba(45,94,66,0.1) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-shimmer-light {
+  background: linear-gradient(90deg, rgba(253,250,245,0.0) 25%, rgba(245,240,232,0.6) 50%, rgba(253,250,245,0.0) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Glassmorphism Styles (Preserves Original Color Tones) */
+.glass-panel {
+  background-color: rgba(253, 250, 245, 0.7) !important;
+  backdrop-filter: blur(10px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(110%) !important;
+  border: 1.5px solid rgba(27, 58, 45, 0.05) !important;
+  box-shadow: 0 4px 20px rgba(27, 58, 45, 0.03) !important;
+}
+
+.glass-panel-dark {
+  background-color: rgba(27, 58, 45, 0.85) !important;
+  backdrop-filter: blur(12px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(110%) !important;
+  border: 1.5px solid rgba(253, 250, 245, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(27, 58, 45, 0.15) !important;
+}
+
+.glass-panel-moss {
+  background: linear-gradient(135deg, rgba(45, 94, 66, 0.85), rgba(27, 58, 45, 0.8)) !important;
+  backdrop-filter: blur(12px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(110%) !important;
+  border: 1.5px solid rgba(253, 250, 245, 0.12) !important;
+  box-shadow: 0 6px 24px rgba(27, 58, 45, 0.1) !important;
+}
+
+.glass-panel-bark {
+  background: linear-gradient(135deg, rgba(92, 61, 46, 0.85), rgba(74, 45, 31, 0.8)) !important;
+  backdrop-filter: blur(12px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(110%) !important;
+  border: 1.5px solid rgba(253, 250, 245, 0.12) !important;
+  box-shadow: 0 6px 24px rgba(92, 61, 46, 0.1) !important;
+}
+
+.glass-panel-sky {
+  background: linear-gradient(135deg, rgba(91, 143, 168, 0.85), rgba(68, 116, 140, 0.8)) !important;
+  backdrop-filter: blur(12px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(110%) !important;
+  border: 1.5px solid rgba(253, 250, 245, 0.15) !important;
+  box-shadow: 0 6px 24px rgba(91, 143, 168, 0.1) !important;
+}
+
+.glass-panel-forest {
+  background-color: rgba(27, 58, 45, 0.9) !important;
+  backdrop-filter: blur(16px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(110%) !important;
+  border-right: 1.5px solid rgba(253, 250, 245, 0.08) !important;
+}
+
+.glass-header {
+  background-color: rgba(253, 250, 245, 0.7) !important;
+  backdrop-filter: blur(8px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+  border-bottom: 1.5px solid rgba(27, 58, 45, 0.05) !important;
+}
+
+.glass-panel-ember {
+  background-color: rgba(253, 250, 245, 0.75) !important;
+  backdrop-filter: blur(10px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(110%) !important;
+  border: 2px solid rgba(212, 96, 58, 0.7) !important;
+  box-shadow: 0 8px 32px rgba(212, 96, 58, 0.15) !important;
+}
+
